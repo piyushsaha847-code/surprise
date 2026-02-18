@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sreya!</title>
+    <!-- Modern 2025 Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --accent: #ff3e6d;
+            --accent-glow: rgba(255, 62, 109, 0.5);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Transitions --- */
+        .stage {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+        }
+
+        .stage.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* --- Intro Stage --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1.5rem; }
+        
+        input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 12px 20px;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover { transform: scale(1.05); box-shadow: 0 0 25px var(--accent); }
+
+        /* --- Fireworks Stage --- */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+        }
+
+        /* --- Cake Stage --- */
+        .cake-container {
+            position: relative;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .cake {
+            width: 200px; height: 120px;
+            background: #4d2a1a;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+
+        .cake::after {
+            content: ''; position: absolute; top: 20px; left: 0;
+            width: 100%; height: 20px; background: #633621;
+        }
+
+        .candle {
+            width: 10px; height: 40px;
+            background: #ffecb3;
+            position: absolute; top: -40px; left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .flame {
+            width: 12px; height: 20px;
+            background: #ff9800;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute; top: -25px; left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 0.1s infinite alternate;
+            box-shadow: 0 0 20px #ff9800;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+        }
+
+        .cake-text { margin-top: 2rem; color: var(--text-dim); animation: pulse 2s infinite; }
+
+        /* --- Final Card --- */
+        .final-card {
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .personal-note {
+            font-style: italic;
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: INTRO -->
+    <div id="stage-intro" class="stage active">
+        <div class="glass-card">
+            <h1>Wait... Who is it?</h1>
+            <p style="margin-bottom: 1rem; color: var(--text-dim);">Please enter your name to unlock the surprise.</p>
+            <input type="text" id="name-input" placeholder="Enter your name..." autocomplete="off">
+            <button onclick="checkName()">Enter</button>
+        </div>
+    </div>
+
+    <!-- STAGE 2: HEART FIREWORKS -->
+    <div id="stage-fireworks" class="stage">
+        <canvas id="fireworks-canvas"></canvas>
+        <div style="z-index: 2; text-align: center; pointer-events: none;">
+            <h1 id="bday-wish" style="font-size: 3.5rem; text-shadow: 0 0 20px var(--accent);">Happy Birthday, Sreya!</h1>
+        </div>
+    </div>
+
+    <!-- STAGE 3: CAKE CUTTING -->
+    <div id="stage-cake" class="stage">
+        <h2 style="margin-bottom: 3rem;">Make a wish and blow the candle...</h2>
+        <div class="cake-container" onclick="cutCake()">
+            <div class="candle">
+                <div class="flame" id="main-flame"></div>
+            </div>
+            <div class="cake"></div>
+            <div class="cake-text">Tap the cake to cut</div>
+        </div>
+    </div>
+
+    <!-- STAGE 4: GREETING CARD -->
+    <div id="stage-card" class="stage">
+        <div class="glass-card final-card">
+            <img id="sreya-photo" src="" alt="Sreya" class="profile-img">
+            <h1 style="color: var(--accent);">To Sreya,</h1>
+            <p class="personal-note">
+                "On your special day, I just wanted to tell you how incredibly special you are to me. May your year be as beautiful and vibrant as your smile."
+            </p>
+            <p style="margin-top: 20px; font-weight: 600;">❤️ Happy Birthday! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. UPDATE THIS URL: 
+        // Right-click your photo in Google Photos and select "Copy Image Address"
+        const PHOTO_URL = "https://lh3.googleusercontent.com/d/oktqCwGVbiVEb6D6A"; 
+        // Note: The ID provided from your link might work with a proxy, let's set it up:
+        document.getElementById('sreya-photo').src = "https://images.weserv.nl/?url=photos.app.goo.gl/oktqCwGVbiVEb6D6A";
+        
+        // Fallback: If you have a direct link, use this:
+        // document.getElementById('sreya-photo').src = "YOUR_DIRECT_LINK_HERE";
+
+        function showStage(stageId) {
+            document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+            document.getElementById(stageId).classList.add('active');
+        }
+
+        // --- Stage 1 Logic ---
+        function checkName() {
+            const name = document.getElementById('name-input').value.trim();
+            if(name.toLowerCase() === "sreya") {
+                startFireworks();
+            } else {
+                alert("Only Sreya can enter this magical place! ✨");
+            }
+        }
+
+        // --- Stage 2 Logic: Heart Fireworks ---
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function startFireworks() {
+            showStage('stage-fireworks');
+            resize();
+            animateFireworks();
+            
+            // Create heart explosions every 800ms
+            const interval = setInterval(() => {
+                createHeart(Math.random() * canvas.width, Math.random() * canvas.height);
+            }, 800);
+
+            // Move to cake after 5 seconds
+            setTimeout(() => {
+                clearInterval(interval);
+                showStage('stage-cake');
+            }, 6000);
+        }
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor(x, y, vx, vy, color) {
+                this.x = x; this.y = y;
+                this.vx = vx; this.vy = vy;
+                this.alpha = 1;
+                this.color = color;
+            }
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= 0.01;
+            }
+        }
+
+        function createHeart(centerX, centerY) {
+            const count = 100;
+            const color = `hsl(${Math.random() * 30 + 340}, 100%, 60%)`; // Pink/Red tones
+            for (let i = 0; i < count; i++) {
+                const t = (i / count) * Math.PI * 2;
+                // Parametric Heart Equation
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                particles.push(new Particle(centerX, centerY, x * 0.5, y * 0.5, color));
+            }
+        }
+
+        function animateFireworks() {
+            ctx.fillStyle = 'rgba(10, 10, 12, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                if (p.alpha <= 0) particles.splice(i, 1);
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateFireworks);
+        }
+
+        // --- Stage 3 Logic: Cake ---
+        function cutCake() {
+            const flame = document.getElementById('main-flame');
+            flame.style.display = 'none'; // Blow out candle
+            
+            // Add a little delay for effect
+            setTimeout(() => {
+                showStage('stage-card');
+            }, 1000);
+        }
+
+        window.addEventListener('resize', resize);
+    </script>
+</body>
+</html>
